@@ -1,21 +1,21 @@
 from Projeto_Pedidos.pedidos import cadastrar_cliente
-
-cliente = {"nome": "Amanda", "telefone": "(43) 99824-0781", "endereco": "rua das flores, nº 249"}
-
 from Projeto_Pedidos.pedidos import cadastrar_produtos
-
-produtos = {"nome": "Teclado", "Valor": "500.00", "nome": "Mouse", "Valor": "300.00"}
-
 from Projeto_Pedidos.pedidos import calcular_total
-
-valores = 500.00, 300.00
-total = calcular_total(valores)
-
 from Projeto_Pedidos.pedidos import emitir_recibo
+from Projeto_Pedidos.somar_itens import somar_itens
 
-recibo = emitir_recibo(cliente, produtos, total)
+cliente = cadastrar_cliente()
 
-from somar_itens import somar_itens
+produtos = cadastrar_produtos()
 
-valores = 10, 20, 30
-resultado = somar_itens(valores)
+valores = [p["valor"] for p in produtos]
+
+subtotal, total = calcular_total(valores)
+
+emitir_recibo(cliente, produtos, subtotal, total)
+
+valores = (10, 20, 30)
+
+resultado = somar_itens(*valores)
+
+print(resultado)
